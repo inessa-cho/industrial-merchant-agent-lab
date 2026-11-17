@@ -15,7 +15,7 @@ Virtual trader agents and strategy experiments for **Industrial Merchant**, a 60
 ## Relationship to the main repository
 
 - The game engine lives only in `industrial-merchant`, the single source of truth.
-- This lab **does not** re-implement the economic engine. It runs agents against a pinned engine version or commit of `industrial-merchant`.
+- This lab **does not** re-implement the economic engine. It runs agents against an exact, pinned Git commit hash of `industrial-merchant`.
 - Every experiment records the engine commit it ran against.
 
 ## Documentation

@@ -39,6 +39,9 @@ Resolved rules from the main repo that agents should exploit or respect:
 - Selling increases local inventory for the rest of the day; inventory regenerates the next day (`OP-ECON-10`).
 - Market coefficients differ per (country, commodity) pair (`OP-ECON-05`), so the cheapest country differs by commodity.
 - Day 1 prices already include Day 1 news (`OP-GAME-03`).
+- Day 60 is fully playable; scoring happens after the agent ends Day 60 (`OP-GAME-05`).
+- One commodity unit uses one cargo unit (`OP-GAME-06`).
+- Only commodities registered in a country can be traded there; selling a registered commodity works even at zero inventory (`OP-GAME-07`).
 - House resale values are revealed only after committing and cannot be cancelled (`OP-HOUSE-04`). Lifestyle Trader decides to sell without knowing the value.
 
 ## 4. Metrics
@@ -61,18 +64,21 @@ Secondary (candidate list, finalized at implementation):
 
 ## 5. Experiment Records
 
-Each run records:
+Each run has a JSON manifest that records:
 
-- Engine commit (from `industrial-merchant`)
-- Agent Lab commit
+- Exact engine commit hash (from `industrial-merchant`; main repo `OP-REPO-01`)
+- Exact Agent Lab commit hash
+- RNG implementation and version (main repo `OP-ECON-13`)
 - Agent name and agent parameters
 - Engine configuration used
-- Seed list
+- Master seed list
 - Results and summary statistics
 
-Open: `OP-AGENT-02` result file format and directory layout.
+File formats follow the main repo's `OP-DATA-09`: JSON for manifests, configuration, and results; JSONL for per-game or per-day logs; CSV only for optional human-readable summaries.
+
+Open: `OP-AGENT-02` directory layout for run records.
 
 ## 6. Determinism
 
 - Given the same engine commit, config, seed, and agent commit, a run must reproduce exactly.
-- Agents that use their own randomness (e.g. Random Trader) derive it from a seed recorded with the run.
+- Agents that use their own randomness (e.g. Random Trader) derive it from a seed recorded with the run, using the same stable-identifier derivation rule as the engine (never Python's built-in `hash()`). Agent randomness never draws from the engine's streams.

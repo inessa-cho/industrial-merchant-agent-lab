@@ -9,7 +9,7 @@
 
 Blocked until the headless engine exists in `industrial-merchant`.
 
-- Pin an engine commit
+- Pin an exact engine commit hash
 - Build a minimal runner: seed → game → agent loop → result
 
 ## Phase 2 — Baseline agents
