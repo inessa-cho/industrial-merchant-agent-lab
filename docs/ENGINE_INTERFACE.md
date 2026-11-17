@@ -14,7 +14,8 @@ This document states what the Agent Lab (and Balance Lab) need from the `industr
 
 - Create a new game from a seed and a configuration
 - Advance to the next day (triggers news reveal, price update, inventory generation)
-- Detect game end after Day 60 and compute final net worth `N` with its breakdown
+- Detect game end after Day 60 and compute final net worth `N` with its breakdown (cash, cargo valuation per commodity with the mean price used, house, car, ship, debt)
+- The final house valuation is computed once and stored; requesting the final report again returns identical values
 
 ### Observation (player-visible)
 
@@ -22,9 +23,9 @@ An observation contains only what a real player can see:
 
 - Current day, active countries, moves remaining
 - Today's news (title, body, and whatever effect information the UI reveals)
-- Current country's local prices and inventories
-- Prices of other countries, only to the extent the game exposes them (main repo `OP-GAME-08`)
-- Price history as exposed by the UI popup
+- Current country's local prices and current available inventory (after the agent's own buys and sells today)
+- **No** current prices or inventory of other countries (main repo `OP-GAME-08`, resolved)
+- The player's observation log: past prices and inventory per (country, commodity), each with its observation day; the same data the UI price history popup shows
 - Player state: cash, cargo, average purchase prices, capacity, debt, insurance, ship, house, car
 
 ### Actions
@@ -43,7 +44,7 @@ Every action returns success or a clear rejection reason (insufficient cash, ins
 
 ### Oracle access (separate)
 
-- A separate, explicitly named access path for hidden state (future news order, RNG state, future prices).
+- A separate, explicitly named access path for hidden state (future news order, RNG state, future prices, other countries' current prices and inventory).
 - Must not be reachable from the standard observation path, so that standard agents cannot accidentally use it.
 
 ### Logging
