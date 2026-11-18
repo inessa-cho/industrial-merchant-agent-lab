@@ -1,0 +1,286 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "Agent Lab run record",
+ "$comment": "One line of runs.jsonl. record_schema_version 1.0. Deterministic except runtime.seconds.",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "record_schema_version",
+  "run_id",
+  "agent",
+  "agent_label",
+  "engine",
+  "engine_seed",
+  "agent_seed",
+  "status",
+  "termination_reason",
+  "error",
+  "net_worth",
+  "components",
+  "final_cargo_lines",
+  "activity",
+  "ship",
+  "finance",
+  "insurance",
+  "accidents",
+  "assets",
+  "invalid_actions",
+  "runtime"
+ ],
+ "properties": {
+  "record_schema_version": {
+   "const": "1.0"
+  },
+  "run_id": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "agent_label": {
+   "type": "string"
+  },
+  "agent": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "name",
+    "version",
+    "category",
+    "config",
+    "seed",
+    "agent_lab_version"
+   ],
+   "properties": {
+    "name": {
+     "type": "string"
+    },
+    "version": {
+     "type": "string"
+    },
+    "category": {
+     "enum": [
+      "standard"
+     ]
+    },
+    "config": {
+     "type": "object"
+    },
+    "seed": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "agent_lab_version": {
+     "type": "string"
+    }
+   }
+  },
+  "engine": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "commit",
+    "version",
+    "pinned",
+    "content_version",
+    "config_fingerprint",
+    "source_fingerprint",
+    "rng_version"
+   ],
+   "properties": {
+    "commit": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "version": {
+     "type": "string"
+    },
+    "pinned": {
+     "type": "boolean"
+    },
+    "content_version": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "config_fingerprint": {
+     "type": "string"
+    },
+    "source_fingerprint": {
+     "type": "string"
+    },
+    "rng_version": {
+     "type": "string"
+    }
+   }
+  },
+  "engine_seed": {
+   "type": "integer",
+   "minimum": 0
+  },
+  "agent_seed": {
+   "type": "integer",
+   "minimum": 0
+  },
+  "status": {
+   "enum": [
+    "completed",
+    "incomplete",
+    "failed"
+   ]
+  },
+  "termination_reason": {
+   "enum": [
+    "day_60_ended",
+    "max_total_actions",
+    "agent_exception",
+    "game_not_finished"
+   ]
+  },
+  "error": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "net_worth": {
+   "type": [
+    "number",
+    "null"
+   ]
+  },
+  "components": {
+   "type": [
+    "object",
+    "null"
+   ]
+  },
+  "final_cargo_lines": {
+   "type": [
+    "integer",
+    "null"
+   ]
+  },
+  "activity": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "actions",
+    "buys",
+    "sells",
+    "moves",
+    "units_bought",
+    "units_sold",
+    "buy_volume",
+    "sell_volume",
+    "realized_trading_profit",
+    "mean_end_of_day_cargo_utilization"
+   ],
+   "properties": {
+    "actions": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "buys": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "sells": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "moves": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "units_bought": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "units_sold": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "buy_volume": {
+     "type": "number"
+    },
+    "sell_volume": {
+     "type": "number"
+    },
+    "realized_trading_profit": {
+     "type": "number"
+    },
+    "mean_end_of_day_cargo_utilization": {
+     "type": [
+      "number",
+      "null"
+     ]
+    }
+   }
+  },
+  "ship": {
+   "type": "object",
+   "required": [
+    "upgrades",
+    "first_upgrade_day",
+    "final_tier"
+   ]
+  },
+  "finance": {
+   "type": "object",
+   "required": [
+    "max_debt",
+    "loans_taken",
+    "interest_paid"
+   ]
+  },
+  "insurance": {
+   "type": "object",
+   "required": [
+    "days_active_at_day_end",
+    "premiums_paid",
+    "compensation_received"
+   ]
+  },
+  "accidents": {
+   "type": "object",
+   "required": [
+    "count",
+    "units_lost"
+   ]
+  },
+  "assets": {
+   "type": "object",
+   "required": [
+    "house_held",
+    "house_value",
+    "car_held",
+    "car_upgrades"
+   ]
+  },
+  "invalid_actions": {
+   "type": "object",
+   "required": [
+    "total",
+    "by_code",
+    "forced_day_ends",
+    "forced_reasons"
+   ]
+  },
+  "runtime": {
+   "type": "object",
+   "required": [
+    "seconds"
+   ]
+  },
+  "trace": {
+   "type": "array"
+  },
+  "instrumentation": {
+   "type": "array"
+  }
+ }
+}

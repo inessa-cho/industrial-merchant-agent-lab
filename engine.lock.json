@@ -1,0 +1,10 @@
+{
+ "repository": "https://github.com/inessa-cho/industrial-merchant.git",
+ "commit": "6cecf127da334d58f899dff865d5860c98337513",
+ "engine_version": "0.3.0",
+ "content_version": "1.0.3",
+ "save_format_version": 3,
+ "rng_version": "im-rng-1",
+ "checkout": "vendor/industrial-merchant",
+ "note": "Exact engine pin (main repo OP-REPO-01). The engine is never copied into this repository: scripts/fetch_engine.sh checks out this commit into the git-ignored vendor/ directory, and im_agent_lab.engine verifies HEAD, a clean tree and the engine version before import."
+}

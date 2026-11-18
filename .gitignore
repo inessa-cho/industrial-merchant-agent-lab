@@ -27,3 +27,7 @@ node_modules/
 # Local run output (commit summarized results deliberately, not raw scratch runs)
 runs/scratch/
 *.log
+
+# Pinned engine checkout (scripts/fetch_engine.sh) and run output
+vendor/
+runs/
