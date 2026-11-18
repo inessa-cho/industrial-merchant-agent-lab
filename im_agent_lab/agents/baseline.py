@@ -52,6 +52,7 @@ class LocalTrader(Agent):
     def on_reset(self):
         self.mem = None
         self.vkey, self.stage = None, 0
+        self.pending = []
 
     def decide(self, turn):
         obs, c = turn.obs, self.config
@@ -89,7 +90,7 @@ class LocalTrader(Agent):
                     self.pending.append({"type": "buy", "commodity": cid, "quantity": q})
                     budget -= q * m["price"]
                     free -= q
-        if self.stage == 2 and getattr(self, "pending", None):
+        if self.stage == 2 and self.pending:
             return self.pending.pop(0)
         if self.stage == 2:
             self.stage = 3

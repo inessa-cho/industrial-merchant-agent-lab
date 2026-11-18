@@ -133,7 +133,7 @@ def run_game(agent, engine_seed, ctx, limits=None, trace=False, instrument=None,
 
 
 def _account(st, a, res, obs):
-    t = a.get("type")
+    t = a.get("type") if isinstance(a, dict) else None
     if not res["ok"]:
         st["invalid_actions"] += 1
         code = res["error"]["code"]
