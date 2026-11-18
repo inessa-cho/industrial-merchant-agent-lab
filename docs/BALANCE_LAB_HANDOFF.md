@@ -11,7 +11,7 @@ How `industrial-merchant-balance-lab` runs Agent Lab agents against the pinned e
 git clone <agent-lab repo> agent-lab && git -C agent-lab checkout <agent-lab commit>
 agent-lab/scripts/fetch_engine.sh                       # or: scripts/fetch_engine.sh /path/to/local/industrial-merchant (offline)
 export PYTHONPATH=$PWD/agent-lab
-python3 -m unittest discover -s agent-lab/tests -t agent-lab/tests   # 34 tests (+1 opt-in: IM_RUN_ENGINE_SUITE=1)
+python3 -m unittest discover -s agent-lab/tests -t agent-lab/tests   # 34 tests; one (the pinned engine suite) runs only with IM_RUN_ENGINE_SUITE=1
 ```
 
 ```python
