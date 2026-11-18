@@ -39,6 +39,8 @@ BASE_CONFIG = {
     "upgrade_policy": "never",      # never | benefit | eager
     "upgrade_payback": 1.5,
     "upgrade_reserve_fraction": 0.2,
+    "upgrade_not_before_day": 1,    # earliest day on which a ship upgrade may be bought (1 = no delay)
+    "upgrade_max_tier": 4,          # highest ship tier the agent may upgrade to (4 = no cap)
     "route": "greedy",              # greedy | plan3
     "explore": True,
     "explore_age_days": 4,
@@ -53,9 +55,36 @@ BASE_CONFIG = {
 }
 
 
+UPGRADE_POLICIES = ("never", "benefit", "eager")
+LAST_UPGRADE_DAY = 54     # upgrades are considered only on days < 55 (see _manage)
+SHIP_TIERS = 4            # GAME_SPEC: four ship tiers (structural)
+
+
+def validate_upgrade_config(c):
+    """Reject invalid or ineffective ship-upgrade settings (raises ValueError; called at construction)."""
+    is_int = lambda v: isinstance(v, int) and not isinstance(v, bool)
+    pol, day, tier = c["upgrade_policy"], c["upgrade_not_before_day"], c["upgrade_max_tier"]
+    if pol not in UPGRADE_POLICIES:
+        raise ValueError(f"upgrade_policy must be one of {UPGRADE_POLICIES}, got {pol!r}")
+    if not is_int(day) or not 1 <= day <= 60:
+        raise ValueError(f"upgrade_not_before_day must be an integer 1..60, got {day!r}")
+    if not is_int(tier) or not 1 <= tier <= SHIP_TIERS:
+        raise ValueError(f"upgrade_max_tier must be an integer 1..{SHIP_TIERS}, got {tier!r}")
+    if pol == "never" and (day != 1 or tier != SHIP_TIERS):
+        raise ValueError("upgrade_not_before_day / upgrade_max_tier have no effect with upgrade_policy 'never'")
+    if pol != "never" and tier == 1:
+        raise ValueError("upgrade_max_tier 1 forbids every upgrade; use upgrade_policy 'never'")
+    if pol != "never" and day > LAST_UPGRADE_DAY:
+        raise ValueError(f"upgrade_not_before_day {day} is after the last upgrade day {LAST_UPGRADE_DAY}; use upgrade_policy 'never'")
+
+
 class PlannerAgent(Agent):
     name = "planner"
     default_config = BASE_CONFIG
+
+    def __init__(self, config=None, seed=0):
+        super().__init__(config=config, seed=seed)
+        validate_upgrade_config(self.config)
 
     def on_reset(self):
         self.mem = None
@@ -192,7 +221,8 @@ class PlannerAgent(Agent):
             amt = repayment(obs, 0.0 if day >= c["repay_from_day"] else c["reserve_fraction"] * self.start_cash)
             if amt:
                 out.append({"type": "repay_loan", "amount": amt})
-        if c["upgrade_policy"] != "never" and day < 55:
+        if (c["upgrade_policy"] != "never" and c["upgrade_not_before_day"] <= day <= LAST_UPGRADE_DAY
+                and p["ship"]["tier"] < c["upgrade_max_tier"]):
             reserve = c["upgrade_reserve_fraction"] * self.start_cash
             per_unit = self.realized[0] / self.realized[1] if self.realized[1] else 0.0
             if c["upgrade_policy"] == "eager":

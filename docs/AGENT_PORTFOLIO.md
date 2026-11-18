@@ -1,4 +1,4 @@
-# Agent Portfolio (Agent Lab 0.1.0)
+# Agent Portfolio (Agent Lab 0.2.0)
 
 There are 14 standard agents, all version 0.1.0. They implement every agent in the approved roster ([EXPERIMENT_SPEC.md](EXPERIMENT_SPEC.md) §1) and add six from the Phase 2 proposal. Oracle agents (roadmap Phase 5) are not implemented. List them with `python3 -m im_agent_lab agents`.
 
@@ -27,6 +27,37 @@ Estimates come only from the agent's own dated observations, discounted by age (
 | `diversified` | Phase 2 | Caps each good at 20% of capacity (`max_position_fraction`; `max_position_units` is also available), which suits the small-position accident study OP-BAL-06. |
 | `lifestyle` | Roster | Arbitrage, then buys the most expensive house and car it can afford once cash is 2× (house) or 3× (car) their price, from day 15. |
 | `hybrid` | Phase 2 | An experienced player: route planning, news, trends, benefit-tested upgrades, loans up to 50% of the limit, insurance (risk aversion 2.5), 60% position caps. |
+
+## Ship-upgrade configuration (all planner agents)
+
+Upgrade behaviour is configuration, so the same trading logic can be studied under different upgrade policies without duplicating agents. Agent Lab 0.2.0 adds the last two keys below. Their defaults reproduce 0.1.0 behaviour exactly: agent names, classes, per-agent versions and game outcomes are unchanged.
+
+| Key | Values (default) | Semantics |
+|---|---|---|
+| `upgrade_policy` | `never` / `benefit` / `eager` (`never`; growth and hybrid `benefit`, aggressive `eager`) | `benefit`: buy the next tier when the estimated gain (extra capacity × own realized margin per unit × days left) ≥ `upgrade_payback` × cost net of the shown ship value. `eager`: buy as soon as it is affordable. |
+| `upgrade_payback` | number (1.5) | Required gain / cost for `benefit` |
+| `upgrade_reserve_fraction` | fraction of starting cash (0.2) | Cash that must remain after the upgrade (a working-capital condition) |
+| `upgrade_not_before_day` | integer 1–60 (**1**) | Upgrades are considered only on days ≥ this value. Upgrades are never considered after day 54, as before. |
+| `upgrade_max_tier` | integer 1–4 (**4**) | No upgrade to a tier above this value. The agent's current tier comes from its own public observation. |
+
+**How the rules combine.** An upgrade is considered on a day d only if all of these hold:
+
+- the policy is not `never`;
+- `upgrade_not_before_day` ≤ d ≤ 54;
+- current tier < `upgrade_max_tier`.
+
+The policy rule then decides as before.
+
+**Validation.** The agent raises `ValueError` at construction for:
+
+- an unknown policy;
+- a non-integer or boolean day or tier, or a value out of range;
+- an ineffective combination:
+  - `never` with a non-default day or tier;
+  - `upgrade_max_tier` 1 with an upgrading policy (use `never`);
+  - `upgrade_not_before_day` > 54 with an upgrading policy (no upgrade could ever happen).
+
+**Information and determinism.** Both keys use only the current day and the agent's own ship tier from the public observation, and add no randomness. Tests: `tests/test_upgrade_timing.py`.
 
 ## Deviations from the Phase 2 proposal
 

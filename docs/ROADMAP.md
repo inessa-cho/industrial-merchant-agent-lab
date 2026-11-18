@@ -11,6 +11,11 @@ Complete 2026-11-18 (Agent Lab 0.1.0).
 - [x] Pin an exact engine commit hash (`engine.lock.json`: `6cecf127`, engine 0.3.0)
 - [x] Runner: seed → game → agent loop → result, plus batches, budgets, records, summaries and replay
 
+## 0.2.0 — Upgrade timing keys (2026-11-18)
+
+- [x] `upgrade_not_before_day` and `upgrade_max_tier` for every planner agent (defaults preserve 0.1.0 behaviour), validation, targeted tests
+- [x] Regression: Balance Lab round-001 baseline replayed game by game (see the Balance Lab round-002 interim report)
+
 ## Phase 2 — Baseline agents
 
 - [x] Random Trader

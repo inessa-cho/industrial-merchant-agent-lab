@@ -2,7 +2,7 @@
 
 Virtual trader agents and strategy experiments for **Industrial Merchant**, a 60-day industrial commodity trading game.
 
-> **Status:** Agent Lab 0.1.0 is implemented. There are 14 deterministic standard agents and a runner for single games and batches against the pinned engine (`industrial-merchant` `6cecf127`, engine 0.3.0). Records, summaries and the smoke experiment smoke-001 are in place. Oracle agents are not implemented yet.
+> **Status:** Agent Lab 0.2.0 (0.1.0 plus configurable upgrade timing: `upgrade_not_before_day`, `upgrade_max_tier`; see docs/AGENT_PORTFOLIO.md). Agent Lab 0.1.0 was implemented first. There are 14 deterministic standard agents and a runner for single games and batches against the pinned engine (`industrial-merchant` `6cecf127`, engine 0.3.0). Records, summaries and the smoke experiment smoke-001 are in place. Oracle agents are not implemented yet.
 
 ## Quick start
 
