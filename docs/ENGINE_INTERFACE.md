@@ -70,4 +70,4 @@ Every action returns success or a clear rejection reason (insufficient cash, ins
 
 Serialized observations, states, and logs use JSON (single objects) and JSONL (streams of records), following main repo `OP-DATA-09`.
 
-Open: `OP-IFACE-01` language and binding (in-process library vs. CLI vs. other).
+Resolved: `OP-IFACE-01`. The engine is an in-process Python library (`industrial_merchant`, main repo `docs/ENGINE_API.md`). The lab imports the pinned checkout through `im_agent_lab.engine` and gives agents only public `Turn` objects ([INFORMATION_CONTRACT.md](INFORMATION_CONTRACT.md)).

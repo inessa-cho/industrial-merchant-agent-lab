@@ -13,7 +13,7 @@
 | Lifestyle Trader | Trades, then spends on house and car upgrades. Tests personal-asset systems. |
 | Route Optimizer | Plans the day's up to 3 moves to maximize expected profit, using only observed (possibly stale) prices and the day's news. |
 
-Exact decision rules per agent are defined at implementation time and documented in each agent's source.
+Exact decision rules per agent are defined at implementation time and documented in each agent's source and in [AGENT_PORTFOLIO.md](AGENT_PORTFOLIO.md). All eight roster agents are implemented, plus Passive, Local, Trend, Growth, Diversified and Hybrid.
 
 ## 2. Information Rules (Confirmed)
 
@@ -76,7 +76,7 @@ Each run has a JSON manifest that records:
 
 File formats follow the main repo's `OP-DATA-09`: JSON for manifests, configuration, and results; JSONL for per-game or per-day logs; CSV only for optional human-readable summaries.
 
-Open: `OP-AGENT-02` directory layout for run records.
+Resolved (2026-11-18, Agent Lab 0.1.0): `OP-AGENT-02` run-record layout. See [RECORD_FORMAT.md](RECORD_FORMAT.md): `runs/<experiment_id>/` with `manifest.json`, `runs.jsonl`, `summary.json`, `summary.csv` and optional `traces.jsonl`.
 
 ## 6. Determinism
 
