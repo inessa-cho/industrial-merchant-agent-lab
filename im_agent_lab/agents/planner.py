@@ -293,6 +293,19 @@ class PlannerAgent(Agent):
         local = [m for m in obs["market"] if m["available"] > 0]
         start = {cid: [h["quantity"], h["avg_purchase_price"]] for cid, h in obs["player"]["cargo"].items()}
         free, cash = obs["player"]["capacity_free"], obs["player"]["cash"]
+        # one lookup per (country, commodity): (price, confidence) of own observation if that market is open
+        table = {}
+        for d in countries:
+            for cid in self.mem.registered:
+                if d in self.mem.open_countries(cid, tier):
+                    est = self.mem.estimate(d, cid, day, hl)
+                    if est:
+                        table[(d, cid)] = (est[0], est[1], self.mem.last[(d, cid)][2])
+
+        def eff(d, cid, fallback):
+            e = table.get((d, cid))
+            return e[1] * e[0] + (1 - e[1]) * fallback if e else fallback
+        bonus = {d: self._explore_bonus(obs, d) for d in countries}
         best_route, best_val = None, 0.0
         for n in range(1, obs["moves_left"] + 1):
             for route in product(countries, repeat=n):
@@ -301,20 +314,20 @@ class PlannerAgent(Agent):
                 cargo = {k: list(v) for k, v in start.items()}
                 best_buy = None                       # best purchase here for this route
                 for m in local:
-                    gain = max(self._eff(d, m["commodity"], day, tier, hl, m["price"]) for d in route) - m["price"]
+                    gain = max(eff(d, m["commodity"], m["price"]) for d in route) - m["price"]
                     q = int(min(m["available"], free, cash // m["price"]))
                     if gain > 0 and q > 0 and (best_buy is None or gain * q > best_buy[0]):
                         best_buy = (gain * q, m["commodity"], q, m["price"])
                 if best_buy:
                     q0 = cargo.get(best_buy[1], [0, best_buy[3]])
                     cargo[best_buy[1]] = [q0[0] + best_buy[2], best_buy[3]]
-                val = sum(self._explore_bonus(obs, d) for d in set(route)) * 0.5
+                val = sum(bonus[d] for d in set(route)) * 0.5
                 for k, stop in enumerate(route):
                     rest = route[k + 1:]
                     for cid in list(cargo):
                         q, cost = cargo[cid]
-                        here_v = self._eff(stop, cid, day, tier, hl, cost)
-                        later = max([self._eff(d, cid, day, tier, hl, cost) for d in rest] or [cost])
+                        here_v = eff(stop, cid, cost)
+                        later = max([eff(d, cid, cost) for d in rest] or [cost])
                         if here_v >= later and here_v > cost:
                             val += q * (here_v - cost)
                             del cargo[cid]
@@ -322,14 +335,14 @@ class PlannerAgent(Agent):
                         room = cap - sum(v[0] for v in cargo.values())
                         pick = None
                         for cid in self.mem.registered:
-                            est = self.mem.estimate(stop, cid, day, hl)
-                            if not est or est[1] < c["min_confidence"] or stop not in self.mem.open_countries(cid, tier):
+                            est = table.get((stop, cid))
+                            if not est or est[1] < c["min_confidence"]:
                                 continue
-                            g = (max(self._eff(d, cid, day, tier, hl, est[0]) for d in rest) - est[0]) * est[1]
+                            g = (max(eff(d, cid, est[0]) for d in rest) - est[0]) * est[1]
                             if g > 0 and (pick is None or g > pick[0]):
-                                pick = (g, cid, est[0])
+                                pick = (g, cid, est[0], est[2])
                         if pick and room > 0:
-                            q = int(min(room, self.mem.last[(stop, pick[1])][2] or 0))
+                            q = int(min(room, pick[3] or 0))
                             if q > 0:
                                 cargo[pick[1]] = [cargo.get(pick[1], [0])[0] + q, pick[2]]
                 if val > best_val + 1e-9:

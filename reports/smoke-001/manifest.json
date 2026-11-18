@@ -1,0 +1,151 @@
+{
+ "agent_lab_commit": "910c4789888f420600031ae96359599b42fb5e68",
+ "agent_lab_version": "0.1.0",
+ "agent_seed_derivation": "SHA-256('im-agent-lab/<experiment_id>/<label>/<engine_seed>')[:8] >> 1",
+ "agents": [
+  {
+   "config": {},
+   "label": "aggressive",
+   "name": "aggressive"
+  },
+  {
+   "config": {},
+   "label": "arbitrage",
+   "name": "arbitrage"
+  },
+  {
+   "config": {},
+   "label": "conservative",
+   "name": "conservative"
+  },
+  {
+   "config": {},
+   "label": "diversified",
+   "name": "diversified"
+  },
+  {
+   "config": {},
+   "label": "growth",
+   "name": "growth"
+  },
+  {
+   "config": {},
+   "label": "hybrid",
+   "name": "hybrid"
+  },
+  {
+   "config": {},
+   "label": "inventory_optimizer",
+   "name": "inventory_optimizer"
+  },
+  {
+   "config": {},
+   "label": "lifestyle",
+   "name": "lifestyle"
+  },
+  {
+   "config": {},
+   "label": "local",
+   "name": "local"
+  },
+  {
+   "config": {},
+   "label": "news",
+   "name": "news"
+  },
+  {
+   "config": {},
+   "label": "passive",
+   "name": "passive"
+  },
+  {
+   "config": {},
+   "label": "random",
+   "name": "random"
+  },
+  {
+   "config": {},
+   "label": "route_optimizer",
+   "name": "route_optimizer"
+  },
+  {
+   "config": {},
+   "label": "trend",
+   "name": "trend"
+  }
+ ],
+ "engine": {
+  "content_fingerprint": "97866cfd04ade16bff919f128d6fcb0c4913e30c113f3838cffa63db945d32d4",
+  "content_version": "1.0.3",
+  "engine_commit": "6cecf127da334d58f899dff865d5860c98337513",
+  "engine_config_fingerprint": "773482c1309730584937bce4adf846631c9ff9578dc4e6aae94ef34d7fe6a3b3",
+  "engine_overrides": null,
+  "engine_repository": "https://github.com/inessa-cho/industrial-merchant.git",
+  "engine_source_fingerprint": "9e03a269c20a9dc7e9c6f4125cb7ff4b1e74a454765be986dc9a4ed7b98cb391",
+  "engine_version": "0.3.0",
+  "pin_problems": [],
+  "pinned": true,
+  "platform": "Darwin-arm64",
+  "python": "3.15.2",
+  "rng": {
+   "derivation": "SHA-256(b'industrial-merchant/rng/v1/' + master_seed decimal + b'/' + stream_id): bytes 0-15 initstate, 16-31 initseq; PCG reference srandom seeding",
+   "implementation": "PCG64 (PCG XSL-RR 128/64), pure Python, industrial_merchant.rng; variates via industrial_merchant.portable_math",
+   "streams": [
+    "news_schedule",
+    "global_price_noise",
+    "country_market_variation",
+    "market_inventory",
+    "transport_accidents",
+    "house_resale",
+    "final_house_valuation"
+   ],
+   "version": "im-rng-1"
+  }
+ },
+ "engine_lock": {
+  "checkout": "vendor/industrial-merchant",
+  "commit": "6cecf127da334d58f899dff865d5860c98337513",
+  "content_version": "1.0.3",
+  "engine_version": "0.3.0",
+  "note": "Exact engine pin (main repo OP-REPO-01). The engine is never copied into this repository: scripts/fetch_engine.sh checks out this commit into the git-ignored vendor/ directory, and im_agent_lab.engine verifies HEAD, a clean tree and the engine version before import.",
+  "repository": "https://github.com/inessa-cho/industrial-merchant.git",
+  "rng_version": "im-rng-1",
+  "save_format_version": 3
+ },
+ "engine_seeds": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12,
+  13,
+  14,
+  15,
+  16,
+  17,
+  18,
+  19,
+  20
+ ],
+ "experiment_id": "smoke-001",
+ "games": 280,
+ "limits": {
+  "max_actions_per_day": 150,
+  "max_invalid_streak": 8,
+  "max_repeat_invalid": 2,
+  "max_total_actions": 6000
+ },
+ "record_schema_version": "1.0",
+ "runtime": {
+  "games_per_minute": 483.6,
+  "wall_seconds": 34.742
+ },
+ "trace": false
+}
