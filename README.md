@@ -56,3 +56,7 @@ python3 bench/benchmark.py
 | [reports/SMOKE_001.md](reports/SMOKE_001.md), [reports/BENCHMARK_001.md](reports/BENCHMARK_001.md) | First smoke experiment and benchmark |
 
 Game rules and the economic model are in `industrial-merchant/docs/GAME_SPEC.md` and `industrial-merchant/docs/ECONOMIC_ALGORITHM.md`.
+
+## License
+
+[MIT](LICENSE). The engine and game content are licensed separately in `industrial-merchant` (code MIT; game content and artwork all rights reserved).
